@@ -7,6 +7,22 @@ The aim of the project is to provide a generic mechanism by which to describe si
 * '''Execute''' the changes onto an original object instance.
 * '''Inspect''' the changes by querying the specification.
 
+== Outline plan ==
+The high-level plan is to leverage [https://github.com/castleproject/Core Castle.DynamicProxy] to provide a proxy type that tracks modifications that are requested of a type.  The modifications are stored within an object model that is contained within some form of 'container' type.
+
+The container may then preview the changes by creating an object reference that overlays the alterations over a real/original object instance.  Where no changes were requested, the original object's values "show through" for getters.  Where changes were requested, the altered values are exposed.
+
+To execute the changes, the container iterates through the collection of modifications that were requested and then replays those into the original object.
+
+== Container vs interface implementation ==
+The specifications could be created in two ways:
+
+* They could come as a '''two-part object''':
+** The specification (which exposes the functionality to modify the object via its own API)
+** The container (which exposes the preview/execute/inspect functionality, plus any other utility functionality)
+* They could come as a single object with an '''interface implementation''' added (via DyanmicProxy)
+** That extra interface exposes all of the preview/execute/inspect/utility functionality.
+
 = Goals =
 * The change specification object, once created, should expose an API that is almost identical to the type that it changes.  For example if I create a change specification for a <code>Person</code> entity, recording changes within that specification should be as-close-as-possible to the same API as editing an actual <code>Person</code> instance directly.
 * It must handle property setters and getters
