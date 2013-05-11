@@ -1,0 +1,23 @@
+__NOTOC__
+This wiki contains the ideas and planning work for the Modification specification functionality.
+
+= Overview =
+The aim of the project is to provide a generic mechanism by which to describe simple changes to an object (for example an entity object) and to record those changes in a 'change specification' object.  Once an object modification specification has been created and populated with some intended modifications, the important pieces of functionality that it exposes are:
+* '''Preview''' the changes by 'overlaying' the specification over the original, but without altering the original object.
+* '''Execute''' the changes onto an original object instance.
+* '''Inspect''' the changes by querying the specification.
+
+= Goals =
+* The change specification object, once created, should expose an API that is almost identical to the type that it changes.  For example if I create a change specification for a <code>Person</code> entity, recording changes within that specification should be as-close-as-possible to the same API as editing an actual <code>Person</code> instance directly.
+* It must handle property setters and getters
+* It must be able to descend into properties
+* It must work for any reference type
+* It must handle the scenario of altering collections:
+** Add new members to a collection (track the newly-added member)
+** Remove members from a collection
+** Edit collection members
+
+= Origins =
+* This feature (before it was branched away as a new project) originally came to life on [https://github.com/CSF-Software-Development/csf-software-utilities/issues/9 this now-closed issue] of the [https://github.com/CSF-Software-Development/csf-software-utilities CSF Software Utilities] project.
+* Some initial ideas for the project were created in an old [https://github.com/CSF-Software-Development/csf-software-utilities/tree/feature_modification-request feature branch] of the CSF software utilities project (''this branch will eventually be deleted'').
+* Also, some notes and ideas were also recorded within [https://gist.github.com/craigfowler/5166385 this gist].
