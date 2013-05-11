@@ -17,6 +17,15 @@ The aim of the project is to provide a generic mechanism by which to describe si
 ** Remove members from a collection
 ** Edit collection members
 
+= Specification planning =
+This section lists areas in which the specification for this functionality is being planned:
+* [[Simple manipulations]] (Getting & setting properties, plus descending into properties)
+* [[Collection editing]] (Adding, removing and editing collection members)
+* [[Creation of specification instances]] (How to get a specification in the first place)
+* [[Previewing changes]]
+* [[Executing changes]]
+* [[Inspecting changes]]
+
 = Origins =
 * This feature (before it was branched away as a new project) originally came to life on [https://github.com/CSF-Software-Development/csf-software-utilities/issues/9 this now-closed issue] of the [https://github.com/CSF-Software-Development/csf-software-utilities CSF Software Utilities] project.
 * Some initial ideas for the project were created in an old [https://github.com/CSF-Software-Development/csf-software-utilities/tree/feature_modification-request feature branch] of the CSF software utilities project (''this branch will eventually be deleted'').
