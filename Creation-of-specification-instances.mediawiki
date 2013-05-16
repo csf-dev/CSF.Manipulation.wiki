@@ -13,7 +13,7 @@ In the two-part object approach, two separate objects are created when a specifi
 
 For example, the user might create and use the object as follows:
 
-<code>
+<pre>
 Customer original = GetOriginalCustomer();
 var controller = Specification.Create<Customer>();
 Customer stub = controller.Stub;
@@ -21,7 +21,7 @@ Customer stub = controller.Stub;
 stub.Name = "John Smith";
 
 var preview = controller.Preview(original);
-</code>
+</pre>
 
 The controller and the stub are two separate objects, although both are constructed when the controller is instantiated.
 
@@ -37,15 +37,17 @@ In the interface implementation approach, only one object is created when the sp
 
 An example of usage might be:
 
-  Customer original = GetOriginalCustomer();
-  var specification = Specification.Create<Customer>();
-  
-  ISpecificationController<Customer> = (ISpecificationController<Customer>) specification;
-  Customer stub = (Customer) specification;
-  
-  stub.Name = "John Smith";
-  
-  var preview = specification.Preview(original);
+<pre>
+Customer original = GetOriginalCustomer();
+var specification = Specification.Create<Customer>();
+
+ISpecificationController<Customer> = (ISpecificationController<Customer>) specification;
+Customer stub = (Customer) specification;
+
+stub.Name = "John Smith";
+
+var preview = specification.Preview(original);
+</pre>
 
 The specification object created in the first instance will implement both the required functionalities, since the type built by DynamicProxy will implement both the target type as well as the generic ISpecificationController<T> interface.
 
