@@ -13,13 +13,15 @@ In the two-part object approach, two separate objects are created when a specifi
 
 For example, the user might create and use the object as follows:
 
-  Customer original = GetOriginalCustomer();
-  var controller = Specification.Create<Customer>();
-  Customer stub = controller.Stub;
-  
-  stub.Name = "John Smith";
-  
-  var preview = controller.Preview(original);
+<code>
+Customer original = GetOriginalCustomer();
+var controller = Specification.Create<Customer>();
+Customer stub = controller.Stub;
+
+stub.Name = "John Smith";
+
+var preview = controller.Preview(original);
+</code>
 
 The controller and the stub are two separate objects, although both are constructed when the controller is instantiated.
 
