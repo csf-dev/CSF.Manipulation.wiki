@@ -11,11 +11,48 @@ In the two-part object approach, two separate objects are created when a specifi
 * A controller, which is an object that exposes the '''control''' functionality and also carries a reference (a read-only property) to the '''stub'''.
 * An object stub, which is an object that exposes the '''specification''' functionality.
 
+For example, the user might create and use the object as follows:
+
+  Customer original = GetOriginalCustomer();
+  var controller = Specification.Create<Customer>();
+  Customer stub = controller.Stub;
+  
+  stub.Name = "John Smith";
+  
+  var preview = controller.Preview(original);
+
+The controller and the stub are two separate objects, although both are constructed when the controller is instantiated.
+
+==== Pros ====
+* Easier to understand from the developer's point of view.
+* Clean and predictable interface.
+
+==== Cons ====
+* Must provide an extension method or static method to get the associated controller from a stub.
+
 === The interface implementation approach ===
 In the interface implementation approach, only one object is created when the specification is constructed.  It carries the APIs for both the '''control''' and '''specification''' functionality by way of implementing an interface specific to the control functionality.  DynamicProxy permits the implementation of multiple types.
 
-=== Pros and Cons ===
-TODO: Decide upon these.
+An example of usage might be:
+
+  Customer original = GetOriginalCustomer();
+  var specification = Specification.Create<Customer>();
+  
+  ISpecificationController<Customer> = (ISpecificationController<Customer>) specification;
+  Customer stub = (Customer) specification;
+  
+  stub.Name = "John Smith";
+  
+  var preview = specification.Preview(original);
+
+The specification object created in the first instance will implement both the required functionalities, since the type built by DynamicProxy will implement both the target type as well as the generic ISpecificationController<T> interface.
+
+==== Pros ====
+* Both '''control''' and '''specification''' functionality are available from the same object (via a cast).
+
+==== Cons ====
+* Cluttered interface, requiring casts to ensure no ambiguity of functionality.
+* Harder to understand from a developer's point of view.
 
 == Creation ==
 TODO: Decide upon whether it is best to use a factory in order to create specifications or whether they can just be constructed from a constructor.
