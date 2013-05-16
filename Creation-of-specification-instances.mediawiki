@@ -1,0 +1,21 @@
+This page discusses the ways in which the specifications are created and how their functionality is exposed.
+
+== Container vs interface implementation ==
+A specification needs to expose two separate categories of functionality:
+
+* Its functionality as a modification specification (allowing preview, execute, inspect and related functions).  This is referred to as the '''control''' functionality.
+* The functionality of the type that it is mimicking.  This is referred to as the '''specification''' functionality.
+
+=== The two-part object approach ===
+In the two-part object approach, two separate objects are created when a specification is created:
+* A controller, which is an object that exposes the '''control''' functionality and also carries a reference (a read-only property) to the '''stub'''.
+* An object stub, which is an object that exposes the '''specification''' functionality.
+
+=== The interface implementation approach ===
+In the interface implementation approach, only one object is created when the specification is constructed.  It carries the APIs for both the '''control''' and '''specification''' functionality by way of implementing an interface specific to the control functionality.  DynamicProxy permits the implementation of multiple types.
+
+=== Pros and Cons ===
+TODO: Decide upon these.
+
+== Creation ==
+TODO: Decide upon whether it is best to use a factory in order to create specifications or whether they can just be constructed from a constructor.

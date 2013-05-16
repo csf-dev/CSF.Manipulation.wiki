@@ -14,14 +14,8 @@ The container may then preview the changes by creating an object reference that 
 
 To execute the changes, the container iterates through the collection of modifications that were requested and then replays those into the original object.
 
-== Container vs interface implementation ==
-The specifications could be created in two ways:
-
-* They could come as a '''two-part object''':
-** The specification (which exposes the functionality to modify the object via its own API)
-** The container (which exposes the preview/execute/inspect functionality, plus any other utility functionality)
-* They could come as a single object with an '''interface implementation''' added (via DyanmicProxy)
-** That extra interface exposes all of the preview/execute/inspect/utility functionality.
+== Important decisions to be made ==
+* [[Creation of specification instances#Container vs interface implementation|How the instances are created]]
 
 = Goals =
 * The change specification object, once created, should expose an API that is almost identical to the type that it changes.  For example if I create a change specification for a <code>Person</code> entity, recording changes within that specification should be as-close-as-possible to the same API as editing an actual <code>Person</code> instance directly.
