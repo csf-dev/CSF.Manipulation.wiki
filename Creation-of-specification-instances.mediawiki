@@ -6,6 +6,8 @@ A specification needs to expose two separate categories of functionality:
 * Its functionality as a modification specification (allowing preview, execute, inspect and related functions).  This is referred to as the '''control''' functionality.
 * The functionality of the type that it is mimicking.  This is referred to as the '''specification''' functionality.
 
+At this stage I think that the '''two-part object approach''' is the superior of the two possibilities.
+
 === The two-part object approach ===
 In the two-part object approach, two separate objects are created when a specification is created:
 * A controller, which is an object that exposes the '''control''' functionality and also carries a reference (a read-only property) to the '''stub'''.
@@ -59,4 +61,6 @@ The specification object created in the first instance will implement both the r
 * Harder to understand from a developer's point of view.
 
 == Creation ==
-TODO: Decide upon whether it is best to use a factory in order to create specifications or whether they can just be constructed from a constructor.
+When creating new instances these could be created using a constructor or via a factory.  As far as I can see, there is no technical limitation that would prevent the use of a constructor.  On the other hand a factory could be used to create multiple specifications using shared configuration.
+
+Perhaps both mechanisms could be offered, in a similar way to Moq?  A constructor will create a specification with default configuration.  If a factory is first created though, then many specifications can be created using common configurattion, configured within the factory itself.

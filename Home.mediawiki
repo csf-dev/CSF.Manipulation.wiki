@@ -32,6 +32,7 @@ This section lists areas in which the specification for this functionality is be
 * [[Simple manipulations]] (Getting & setting properties, plus descending into properties)
 * [[Collection editing]] (Adding, removing and editing collection members)
 * [[Creation of specification instances]] (How to get a specification in the first place)
+* [[Configuring specifications]] (any special behaviour?)
 * [[Previewing changes]]
 * [[Executing changes]]
 * [[Inspecting changes]]
