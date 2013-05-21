@@ -14,6 +14,10 @@ The container may then preview the changes by creating an object reference that 
 
 To execute the changes, the container iterates through the collection of modifications that were requested and then replays those into the original object.
 
+Both preview and execute functions should also be capable of creating a new object instance.
+
+It should also be possible to provide functions/values to supply/create differing values for both preview and execute methods.  For example, when generating a value, the "for real" process might be a non-pure function (IE: have side-effects).  This means that we cannot create a true 'preview' without triggering unwanted side-effects.  By using a different function to provide the preview (perhaps we provide a fake/mock of some kind instead of the real thing) we can still create what should be a meaningful preview.  Then, for the execution, we can get the value 'for real'.
+
 == Important decisions to be made ==
 * [[Creation of specification instances#Container vs interface implementation|How the instances are created]]
 
