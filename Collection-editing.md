@@ -9,16 +9,48 @@ This adds a new item (value) to the collection.  This can be handled without nee
 
 ## Edit item in collection
 This edits an existing item (or potentially items) within the collection.
-* It will need some mechanism of specifying a predicate for selecting the item(s) that are to be edited.
-  * This would have to be an extension method, such as `.EditWhere(Func<T,bool> predicate, MatchCount expectedCount)`.
-  * That `MatchCount` type refers to the predicate match count section (below).
-* The return value is a specification of the type that the collection contains.
-* That specification tracks the modifications to be made to the object(s).
 
-## Remove item from collection
+### Selecting the item(s) to edit
+There will need to be some mechanism of specifying a predicate for selecting the item(s) that are to be edited, this would have to be an extension method.  Most of the time we want to be descending into collections, what we actually want to edit is an entity that we will identify by its identity.  Because of this, we can provide a shortcut/convenience extension method:
+
+```csharp
+public static class CollectionExtensions
+{
+  ISpecification<TContained> EditWhere<TContained>(this ICollection<TContained> collection,
+                                                   Func<TContained,bool> predicate,
+                                                   MatchCount expectedCount);
+
+  ISpecification<TContained> EditEntity<TContained>(this ICollection<TContained> collection,
+                                                    object id)
+    where TContained : IEntity;
+
+  ISpecification<TEdited> EditWhere<TEdited,TContained>(this ICollection<TContained> collection,
+                                                        Func<TEdited,bool> predicate,
+                                                        MatchCount expectedCount)
+    where TEdited : TContained;
+
+  ISpecification<TEdited> EditEntity<TEdited,TContained>(this ICollection<TContained> collection,
+                                                         object id)
+    where TContained : IEntity, TEdited : TContained;
+}
+```
+
+
+The `EditEntity` method calls `.EditWhere` behind the scenes but the `predicate` parameter can already be filled in with `x => x.Id == id` and `expectedCount` can be pre-filled with the `NoMoreThanOne()` option, since we are expecting to identify a single instance.
+
+The `expectedCount` parameter (and the `MatchCount` type) refers to the predicate match count section (below).
+
+The return value of the `.EditWhere` and `.EditEntity` methods is a modification specification itself.  It is of the type of object contained within the collection.  There is also need to provide generic overloads of these methods that coerce the specification type to a derived type of the collection type (`TEdited` in the examples above).  For example, if we were descending into an `ICollection<IPerson>` then we might know that the person with identity = 5 is in fact an instance of `Manager`, and we may wish to use the functionality of a manager type when we edit its specification.  So, we need to provide a generic type parameter in order to force that cast and force the creation of an appropriate specification instance.
+
+## Remove item(s) from a collection
 This removes all of the matched items (matched by a predicate) from the collection.
-* Like editing, it will need a mechanism of specifying the predicate, such as an extension method like `.RemoveWhere(Func<T,bool> predicate, MatchCount expectedCount)`.
-  * That `MatchCount` is a reference to the predicate match count section (below).
+
+### Selecting the item(s) to remove
+The mechanism for selecting items to remove can work in exactly the same way as when editing, except that no specification is generated or returned.
+
+Two methods can be provided, working in essentially the same way as above:
+
+`.RemoveWhere(Func<T,bool> predicate, MatchCount expectedCount)` and `.RemoveEntity(object id)`.
 
 # Predicate match count
 When matching items to edit/remove using a predicate, for safety it will be possible to indicate how many matches are expected, using the `MatchCount` type.  This is a value type (an immutable `struct`) with a design similar to:
