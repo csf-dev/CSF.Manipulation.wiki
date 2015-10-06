@@ -42,6 +42,7 @@ The core functionality desired can be expressed as:
 * *Inspect* the changes made to an object instance
 * *Preview* the state of the object, if those changes had been made for real
 * *Apply* the changes to a real object instance
+* *Create* a new object instance based on the specification
 
 # High-level plan
 The high-level plan is to leverage [Castle.DynamicProxy](https://github.com/castleproject/Core)

@@ -9,6 +9,19 @@ and storing the method info plus a collection of the parameter values.
 Any time a method is executed on a proxy, it should return the default
 value for its return type.
 
+## Side effects
+It is impossible to know when a method has side-effects, so it should
+generally be the policy that the actual method implementation is never
+executed unless the user specifically requests so.  The method call is
+always mocked and stubbed out by default.
+
+For both the specification and the 'preview' functionality:
+
+* The user can provide a static value to be returned
+* The user can provide a Func<> to use in order to calculate a value to be returned
+
+I see this working via a setup-based system, a bit like Moq.
+
 # Thread safety
 It has occurred to me that these proxy objects should never be considered
 thread-safe.  Unless I add locking logic to them (for a number of things),
