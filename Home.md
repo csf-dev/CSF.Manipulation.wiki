@@ -67,5 +67,5 @@ Here are some notes which I have made about specific aspects of the plan:
 This project had its origins in various places, including:
 
 * This feature (before it was branched away as a new project) originally came to life on a [now-closed issue](https://github.com/csf-dev/CSF.Core/issues/9) of [CSF.Core](https://github.com/csf-dev/CSF.Core)
-* ~~Some initial ideas for the project were created in an old [feature branch](https://github.com/csf-dev/CSF.Core/tree/feature_modification-request) of [CSF.Core](https://github.com/csf-dev/CSF.Core)~~ _this branch has been deleted_
-* Also, some notes and ideas were also recorded within [this gist](https://gist.github.com/craigfowler/5166385).
+* ~~Some initial ideas for the project were created in an old [feature branch](https://github.com/csf-dev/CSF.Core/tree/feature_modification-request) of [CSF.Core](https://github.com/csf-dev/CSF.Core)~~ _this branch has been deleted, all useful information has been copied to this wiki_
+* ~~Also, some notes and ideas were also recorded within [this gist](https://gist.github.com/craigfowler/5166385)~~ _this gist has been deleted, all useful information has been copied to this wiki_
